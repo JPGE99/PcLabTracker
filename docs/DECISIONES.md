@@ -7,10 +7,10 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 | D-01 | Arquitectura y stack | Línea base académica | Avance 3: monolito modular, capas, Angular, Node.js/Express, MySQL (sustituido por SQLite con `node:sqlite` según D-16), red local, web adaptable. Verificar integración en F02/F03. |
 | D-02 | Lenguajes | Por aprobar | TypeScript en Angular y JavaScript en backend; precisar discrepancia del Avance 3, sin migraciones no autorizadas. |
 | D-03 | Versiones y entorno | Pendiente F00/F02 | Versiones compatibles, sistema operativo, gestor de dependencias, conexiones y migraciones SQLite (D-16) y modo de arranque reproducible; evaluar si herramientas adicionales aportan valor. |
-| D-04 | Permisos | Pendiente F01 | Matriz por operación, propiedad de registros, alta inicial del administrador y visibilidad de inventario de solicitante/técnico. |
-| D-05 | Solicitudes simultáneas y reservas | Pendiente F01 | Definir si aprobar reserva, múltiples solicitudes pendientes/aprobadas, rechazo/cancelación y qué ocurre si cambia disponibilidad antes de entrega. No introducir reservas sin acuerdo. |
-| D-06 | Fechas y ampliaciones | Pendiente F01 | RN-02: punto de inicio del plazo, cálculo de días naturales, zona horaria, fecha límite, vencimiento, autorización/auditoría de ampliación; definir historia/requisito adicional sin alterar IDs originales. |
-| D-07 | Transiciones de equipos | Pendiente F01/F02 | Separar estados de equipo, solicitud y préstamo. Quién permite cada transición, baja/reactivación, mantenimiento y retorno dañado; impedir edición arbitraria que rompa un préstamo activo. |
+| D-04 | Permisos | Parcialmente acordada F01 | El responsable del entorno provisiona el primer administrador en la instalación. Las altas posteriores corresponden al administrador. Falta cerrar la visibilidad del catálogo por perfil. |
+| D-05 | Solicitudes simultáneas y reservas | Parcialmente acordada F01 | La aprobación reserva el equipo para una sola solicitud hasta entrega o cancelación. Falta cerrar pendientes simultáneas, solicitudes repetidas y conflictos con mantenimiento o baja. |
+| D-06 | Fechas y ampliaciones | Parcialmente acordada F01 | La entrega real cuenta como día 1 en la zona del laboratorio. Solo el administrador amplía y cada ampliación deja registro. Falta cerrar hora de vencimiento, uso de la fecha solicitada y límites de ampliación. |
+| D-07 | Transiciones de equipos | Parcialmente acordada F01 | El solicitante cancela sus pendientes. El administrador cancela pendientes o aprobadas antes de entregar y puede dar de baja o reactivar equipos sin préstamo activo. Faltan transiciones de mantenimiento y tratamiento de reservas ante baja. |
 | D-08 | Consistencia | Línea base + diseño pendiente F02 | El bloqueo por fila previsto para MySQL queda sustituido por D-16. Diseñar transacciones SQLite, validaciones atómicas y restricciones en todas las operaciones relacionadas; no depender de notificaciones UI. |
 | D-09 | Sesiones y seguridad | Línea base + diseño pendiente F02 | Sesiones/bcrypt/HTTPS; acordar almacenamiento, cookies, CSRF según arquitectura, expiración, manejo de errores, datos mínimos y configuración de pruebas. |
 | D-10 | API, esquema y UI | Pendiente F02 | Contratos, errores, claves, auditoría, esquema y migraciones SQLite (D-16) y diagramas; evitar inventar campos o dependencias. |
@@ -34,6 +34,10 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 **Validación y recuperación.** Usar memoria para pruebas aisladas y archivos temporales reales para persistencia, concurrencia con conexiones independientes y restauración. Sustituir mysqldump por la API `backup` programada según RNF-05 del [plan](PLAN_MAESTRO.md). El procedimiento y las pruebas siguen pendientes.
 
 **Revisión futura.** Reabrir si las mediciones de RNF-02 evidencian contención o latencia inaceptable, si no se satisfacen integridad o recuperación, o si cambia la topología a varios servidores con escrituras compartidas.
+
+## Decisiones en revisión durante F01
+
+El equipo confirmó el alta inicial, la reserva exclusiva, el cómputo del plazo y las autorizaciones de ampliación, cancelación, baja y reactivación mediante sus respuestas al cuestionario de F01 en el chat de trabajo. Véanse [los acuerdos y la verificación propuesta](fases/F01-requisitos.md#acuerdos-confirmados) y [las decisiones restantes](fases/F01-requisitos.md#decisiones-pendientes). D-11 y D-13 siguen pendientes.
 
 ## Plantilla de nueva decisión
 - ID, fecha, estado (propuesta/aprobada/rechazada/sustituida).

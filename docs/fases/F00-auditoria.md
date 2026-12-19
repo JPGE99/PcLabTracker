@@ -77,4 +77,8 @@ F00.2 partió de la misma rama y SHA limpios. Para revisar, ejecutar `git status
 
 **Resultado de Codex.** Se revisaron el diff por palabras y el informe completo. `git diff --check` devolvió 0 con avisos de conversión futura LF/CRLF. La comparación de las 18 filas con `git show HEAD:docs/TRAZABILIDAD.md` confirmó igualdad salvo las comprobaciones candidatas CP-RN01 y CP-RNF05. La inspección de enlaces con PowerShell comprobó 27 destinos relativos, incluidas anclas, sin roturas. El inventario y la revisión del contenido añadido no detectaron bases, credenciales ni rutas personales. `git status -sb` confirmó solo los seis archivos previstos.
 
-F00-15 sigue abierto. F00 en revisión, sin commit nuevo. El equipo debe verificar los cambios publicados, identificar el commit documental, registrar fecha, responsable, evidencia y aprobación. F01 propuesta, sin iniciar ni autorizar.
+Al entregar F00.2, F00-15 seguía abierto. F00 quedó en revisión, sin commit nuevo. El equipo debía verificar los cambios publicados, identificar el commit documental y registrar fecha, responsable, evidencia y aprobación. F01 aún era una propuesta.
+
+## Aprobación de F00
+
+El 2026-12-18 el equipo confirmó explícitamente la aprobación de F00 en el chat de trabajo después de la verificación del [commit documental `92b8492f2ad78bcac07361bd76a807592ab2f023`](https://github.com/JPGE99/PcLabTracker/commit/92b8492f2ad78bcac07361bd76a807592ab2f023). Se comprobó su publicación en `main`, el alcance de seis archivos documentales y la salida 0 de `git diff --check` contra el commit auditado original. La consulta en memoria se reprodujo con SQLite 3.54.0 y presencia de `backup`. Se cierra F00-15. El equipo autorizó la consolidación documental de F01.

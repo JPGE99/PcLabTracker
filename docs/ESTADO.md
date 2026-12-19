@@ -1,15 +1,15 @@
 # Estado y punto de reanudación
 
-**2026-12-18 · F00 en revisión.** Repositorio `JPGE99/PcLabTracker` identificado en `main`. Commit auditado `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. Árbol limpio al iniciar y terminar F00. Siete archivos documentales, sin prototipo ni CI. [Informe y comprobaciones de F00.2](fases/F00-auditoria.md).
+**2026-12-18 · F00 aprobada, F01 en curso.** Repositorio `JPGE99/PcLabTracker` en `main`. La auditoría se ejecutó sobre `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. El equipo confirmó en el chat la aprobación de F00 sobre el commit documental publicado `92b8492f2ad78bcac07361bd76a807592ab2f023`. Se registra al equipo como responsable de la aprobación comunicada. [Evidencia y alcance de la revisión](fases/F00-auditoria.md#aprobación-de-f00).
 
 - El equipo confirmó manualmente SQLite 3.54.0 en memoria y la presencia de `backup`. Codex reprodujo el resultado. La [decisión D-16](DECISIONES.md#d-16) sustituye MySQL por SQLite mediante `node:sqlite` y resuelve el bloqueo de disponibilidad del motor anterior.
 - Quedan pendientes diseño transaccional, versiones, migraciones y pruebas de persistencia, concurrencia, rendimiento y recuperación. Ningún RF, RN o RNF se acredita con la consulta en memoria.
-- Ninguna fase aprobada. Falta revisar esta actualización, identificar el commit documental publicado y registrar aprobación humana con fecha, responsable y evidencia. F01 es la siguiente propuesta, sin autorización ni inicio.
+- F01 autorizada en el chat. El equipo confirmó el alta inicial, la reserva exclusiva, el cómputo del plazo y los permisos de ampliación, cancelación, baja y reactivación. Los acuerdos parciales y las decisiones restantes se detallan en el [informe de F01](fases/F01-requisitos.md).
 
 | Fase | Estado | Informe/evidencia | Aprobación / commit revisado |
 |---|---|---|---|
-| F00 | En revisión | [Auditoría](fases/F00-auditoria.md) | Pendiente de aprobación humana |
-| F01 | Pendiente | — | — |
+| F00 | Aprobada | [Auditoría](fases/F00-auditoria.md) | Equipo, 2026-12-18, `92b8492` |
+| F01 | En curso | [Requisitos](fases/F01-requisitos.md) | Pendiente de revisión y acuerdos |
 | F02 | Pendiente | — | — |
 | F03 | Pendiente | — | — |
 | F04 | Pendiente | — | — |
