@@ -1,6 +1,6 @@
 # Requisitos, backlog y trazabilidad
 
-Línea base del Avance 1 pp. 6–10 y Avance 2 p. 4, resumida sin alterar los IDs. Todos están **pendientes de verificación técnica**: no se ha inspeccionado código. En F01 completar criterios acordados, casos, evidencias y estado real. `CP-*` son identificadores propuestos para pruebas aún no ejecutadas; no son resultados. Conservar este registro actualizado sin duplicar requisitos en informes.
+Línea base del Avance 1 pp. 6–10 y Avance 2 p. 4, resumida sin alterar los IDs. Todos están **pendientes de verificación técnica**: [F00](fases/F00-auditoria.md) confirmó que todavía no hay prototipo. En F01 completar criterios acordados, casos, evidencias y estado real. `CP-*` son identificadores propuestos para pruebas aún no ejecutadas; no son resultados. Conservar este registro actualizado sin duplicar requisitos en informes.
 
 | ID | Requisito funcional | Prioridad | HU | Fase | Caso candidato | Estado / evidencia |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Historias originales (resumen): HU-01 alta para inventario confiable; HU-02 cons
 
 | ID | Regla de negocio | Fase | Comprobación candidata | Estado |
 |---|---|---|---|---|
-| RN-01 | Máximo un préstamo activo por equipo simultáneamente. | F08/F09 | CP-RN01: operaciones concurrentes en MySQL real, verificar que solo hay un activo; rollback y estado coherente | Pendiente |
+| RN-01 | Máximo un préstamo activo por equipo simultáneamente. | F08/F09 | CP-RN01: operaciones concurrentes sobre el mismo archivo persistente SQLite real con conexiones independientes (D-16), verificar que solo hay un activo; rollback y estado coherente | Pendiente |
 | RN-02 | Máximo inicial de siete días naturales; ampliación autorizada por administrador. | F06/F08 | CP-RN02: límites, fecha inválida, ampliación autorizada/no autorizada | Pendiente |
 | RN-03 | Equipo en mantenimiento o dado de baja no puede autorizarse para préstamo. | F07/F08/F10A | CP-RN03: rechazo al autorizar y revalidación al entregar; estados coherentes | Pendiente |
 
@@ -31,7 +31,7 @@ Estados de equipo documentados: disponible, prestado, en mantenimiento, dado de 
 | RNF-02 | Eficiencia: al menos 95% de consultas de inventario en máximo 3 s, hasta 2,000 equipos y 20 usuarios concurrentes. | CP-RNF02: datos ficticios, carga reproducible, duración, número de solicitudes, percentil 95, errores y entorno; distinguir API de experiencia completa según protocolo acordado | F11 | No evaluado |
 | RNF-03 | Disponibilidad mensual ≥99% en horario definido, excluyendo mantenimiento programado comunicado. | CP-RNF03: ventana, monitor y registro de caídas; sin mes completo, no declarar cumplimiento | F11 | No evaluado |
 | RNF-04 | Usabilidad: ≥80% de participantes representativos consultan disponibilidad y solicitan sin ayuda en ≤5 min tras instrucción breve. | CP-RNF04: protocolo, muestra, tiempos y resultados anónimos; no inventar participantes | F11 | No evaluado |
-| RNF-05 | Fiabilidad/recuperación: respaldo automático cada 24 h y restauración documentada en ≤4 h ante falla recuperable. | CP-RNF05: comprobar programación y restaurar en BD aislada, medir tiempo e integridad; distinguir simulación de ejecución programada real | F11 | No evaluado |
+| RNF-05 | Fiabilidad/recuperación: respaldo automático cada 24 h y restauración documentada en ≤4 h ante falla recuperable. | CP-RNF05: comprobar programación de `backup` de `node:sqlite`, almacenamiento separado y protegido y restaurar en BD aislada, medir tiempo e integridad; distinguir simulación de ejecución programada real | F11 | No evaluado |
 
 Indicadores complementarios propuestos (aprobar en F01): adecuación funcional = 100% de casos críticos aprobados; integridad/fiabilidad = 100% de escenarios evaluados sin préstamo duplicado o estados inconsistentes; seguridad = 100% de intentos no autorizados esperados rechazados en suite; mantenibilidad = evidencia de separación, revisión y regresión (acordar indicador medible, p. ej. cambios críticos con pruebas actualizadas). No significan ausencia universal de defectos.
 

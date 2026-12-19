@@ -1,17 +1,14 @@
 # Estado y punto de reanudación
 
-**Inicialización documental: 2026-12-18.** No se ha inspeccionado el repositorio de PcLabTracker ni ejecutado código o pruebas. Esta documentación es una base de trabajo; no acredita que alguna fase técnica esté aprobada. El análisis de fuentes académicas ya permite planificar; faltan datos del repositorio y decisiones de F01/F02. No inferir que el repositorio está vacío.
+**2026-12-18 · F00 en revisión.** Repositorio `JPGE99/PcLabTracker` identificado en `main`. Commit auditado `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. Árbol limpio al iniciar y terminar F00. Siete archivos documentales, sin prototipo ni CI. [Informe y comprobaciones de F00.2](fases/F00-auditoria.md).
 
-- Repositorio/rama/commit revisado: por identificar.
-- Última fase aprobada: ninguna.
-- Fase propuesta siguiente: **F00 (auditoría de solo lectura)**.
-- Próxima acción: confirmar repositorio y permisos, abrirlo en Codex, revisar estado real sin modificar archivos, devolver informe para análisis humano. Registrar el informe cuando se autorice escritura.
-- Bloqueo actual: repositorio objetivo no identificado entre los repositorios accesibles al preparar este paquete.
-- No avanzar a F01 hasta validar F00. Las decisiones pendientes están en [DECISIONES.md](DECISIONES.md).
+- El equipo confirmó manualmente SQLite 3.54.0 en memoria y la presencia de `backup`. Codex reprodujo el resultado. La [decisión D-16](DECISIONES.md#d-16) sustituye MySQL por SQLite mediante `node:sqlite` y resuelve el bloqueo de disponibilidad del motor anterior.
+- Quedan pendientes diseño transaccional, versiones, migraciones y pruebas de persistencia, concurrencia, rendimiento y recuperación. Ningún RF, RN o RNF se acredita con la consulta en memoria.
+- Ninguna fase aprobada. Falta revisar esta actualización, identificar el commit documental publicado y registrar aprobación humana con fecha, responsable y evidencia. F01 es la siguiente propuesta, sin autorización ni inicio.
 
 | Fase | Estado | Informe/evidencia | Aprobación / commit revisado |
 |---|---|---|---|
-| F00 | Pendiente | — | — |
+| F00 | En revisión | [Auditoría](fases/F00-auditoria.md) | Pendiente de aprobación humana |
 | F01 | Pendiente | — | — |
 | F02 | Pendiente | — | — |
 | F03 | Pendiente | — | — |
