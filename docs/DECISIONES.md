@@ -7,16 +7,16 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 | D-01 | Arquitectura y stack | Línea base académica | Avance 3: monolito modular, capas, Angular, Node.js/Express, MySQL (sustituido por SQLite con `node:sqlite` según D-16), red local, web adaptable. Verificar integración en F02/F03. |
 | D-02 | Lenguajes | Por aprobar | TypeScript en Angular y JavaScript en backend; precisar discrepancia del Avance 3, sin migraciones no autorizadas. |
 | D-03 | Versiones y entorno | Pendiente F00/F02 | Versiones compatibles, sistema operativo, gestor de dependencias, conexiones y migraciones SQLite (D-16) y modo de arranque reproducible; evaluar si herramientas adicionales aportan valor. |
-| D-04 | Permisos | Parcialmente acordada F01 | El responsable del entorno provisiona el primer administrador en la instalación. Las altas posteriores corresponden al administrador. Falta cerrar la visibilidad del catálogo por perfil. |
-| D-05 | Solicitudes simultáneas y reservas | Parcialmente acordada F01 | La aprobación reserva el equipo para una sola solicitud hasta entrega o cancelación. Falta cerrar pendientes simultáneas, solicitudes repetidas y conflictos con mantenimiento o baja. |
-| D-06 | Fechas y ampliaciones | Parcialmente acordada F01 | La entrega real cuenta como día 1 en la zona del laboratorio. Solo el administrador amplía y cada ampliación deja registro. Falta cerrar hora de vencimiento, uso de la fecha solicitada y límites de ampliación. |
-| D-07 | Transiciones de equipos | Parcialmente acordada F01 | El solicitante cancela sus pendientes. El administrador cancela pendientes o aprobadas antes de entregar y puede dar de baja o reactivar equipos sin préstamo activo. Faltan transiciones de mantenimiento y tratamiento de reservas ante baja. |
+| D-04 | Permisos | Acordada en F01 | Provisión inicial a cargo del responsable del entorno. Altas posteriores a cargo del administrador. Administración y soporte consultan inventario completo. El catálogo del solicitante omite ID de inventario, serie y equipos dados de baja. |
+| D-05 | Solicitudes simultáneas y reservas | Parcialmente acordada F01 | Alta solo para equipos disponibles. Aprobación con reserva exclusiva hasta entrega o cancelación. Un equipo prestado queda fuera de solicitudes y reservas. Pendientes simultáneas y duplicados por resolver. |
+| D-06 | Fechas y ampliaciones | Parcialmente acordada F01 | La entrega real cuenta como día 1 en la zona del laboratorio. Los registros conservan el desplazamiento UTC. El administrador puede autorizar una sola ampliación de 1 a 7 días naturales adicionales, con historial. Pendientes la hora de vencimiento, el uso de la fecha solicitada y si la ampliación requiere un préstamo sin vencer. |
+| D-07 | Transiciones de equipos | Parcialmente acordada F01 | El solicitante cancela sus pendientes. El administrador cancela pendientes o aprobadas antes de entregar y puede dar de baja o reactivar equipos sin préstamo activo. Un equipo prestado queda fuera de reserva. Faltan transiciones de mantenimiento y tratamiento de reservas antes de baja o mantenimiento. |
 | D-08 | Consistencia | Línea base + diseño pendiente F02 | El bloqueo por fila previsto para MySQL queda sustituido por D-16. Diseñar transacciones SQLite, validaciones atómicas y restricciones en todas las operaciones relacionadas; no depender de notificaciones UI. |
 | D-09 | Sesiones y seguridad | Línea base + diseño pendiente F02 | Sesiones/bcrypt/HTTPS; acordar almacenamiento, cookies, CSRF según arquitectura, expiración, manejo de errores, datos mínimos y configuración de pruebas. |
 | D-10 | API, esquema y UI | Pendiente F02 | Contratos, errores, claves, auditoría, esquema y migraciones SQLite (D-16) y diagramas; evitar inventar campos o dependencias. |
-| D-11 | Alcance RF-09/10 | Pendiente de revisión | Prioridad media; objetivo propuesto implementarlos después del núcleo RF-01…08, diferir solo con acuerdo y evidencia. |
+| D-11 | Alcance RF-09/10 | Acordada en F01 | Mantener RF-09 y RF-10 con prioridad media en F10A y F10B, después del núcleo RF-01…08. |
 | D-12 | Herramientas y CI | Pendiente F02/F03 | Seleccionar suite mínima y reproducible; CI desde F03, entrega con revisión humana; no exigir producción. |
-| D-13 | Protocolo de calidad | Pendiente F01/F11 | Aprobar metas complementarias y método de medición; conservar RNF originales; declarar límites de disponibilidad/usabilidad/recuperación. |
+| D-13 | Protocolo de calidad | Metas confirmadas en F01 | Conservar las metas de la matriz. F11 detalla protocolo, ventanas y muestras antes de acreditar resultados. |
 | D-14 | Observer | Propuesta no aprobada | Puede actualizar UI si existe necesidad; no es mecanismo de consistencia ni obligación de usar un patrón. |
 | D-15 | Convención de documentación | Propuesta operativa inicial | AGENTS en raíz, plan, estado, trazabilidad, decisiones e informes en docs; no duplicar fuentes. Adoptar si el equipo lo acepta, preservar convenciones existentes. |
 | D-16 | Motor de persistencia | Aprobada por el equipo en F00 | SQLite con `node:sqlite`. Ver [detalle](#d-16). |
@@ -37,7 +37,7 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 
 ## Decisiones en revisión durante F01
 
-El equipo confirmó el alta inicial, la reserva exclusiva, el cómputo del plazo y las autorizaciones de ampliación, cancelación, baja y reactivación mediante sus respuestas al cuestionario de F01 en el chat de trabajo. Véanse [los acuerdos y la verificación propuesta](fases/F01-requisitos.md#acuerdos-confirmados) y [las decisiones restantes](fases/F01-requisitos.md#decisiones-pendientes). D-11 y D-13 siguen pendientes.
+El equipo confirmó estas reglas y alcances mediante sus respuestas del 2026-12-18 en el chat de trabajo. Véanse [los acuerdos y la verificación propuesta](fases/F01-requisitos.md#acuerdos-confirmados) y [las decisiones restantes](fases/F01-requisitos.md#decisiones-pendientes). La representación del desplazamiento UTC y de la zona del laboratorio corresponde a F02.
 
 ## Plantilla de nueva decisión
 - ID, fecha, estado (propuesta/aprobada/rechazada/sustituida).

@@ -6,10 +6,10 @@ Línea base del Avance 1 pp. 6–10 y Avance 2 p. 4, resumida sin alterar los ID
 |---|---|---|---|---|---|---|
 | RF-01 | Administrador registra equipo: ID inventario único, tipo, marca, modelo, serie, ubicación, estado. | Alta | HU-01 | F05 | CP-RF01: alta válida/duplicado | Pendiente / — |
 | RF-02 | Administrador edita equipo sin cambiar su ID y conserva fecha de última modificación. | Alta | HU-09 | F05 | CP-RF02: actualización/ID inmutable | Pendiente / — |
-| RF-03 | Los tres perfiles consultan y filtran por ID, tipo, ubicación y disponibilidad según permisos. | Alta | HU-02 | F05 | CP-RF03: filtros/persistencia | Pendiente / — |
+| RF-03 | Los tres perfiles consultan y filtran por ID, tipo, ubicación y disponibilidad según permisos. | Alta | HU-02 | F05 | CP-RF03: filtros por perfil y persistencia; el solicitante queda sin ID de inventario, serie ni equipos dados de baja | Pendiente / — |
 | RF-04 | Administrador registra usuarios y asigna perfil administrador, técnico o solicitante. | Alta | HU-03 | F04 | CP-RF04: alta/rol no autorizado | Pendiente / — |
-| RF-05 | Solicitante registrado solicita equipo, motivo académico y fecha prevista de devolución. | Alta | HU-04 | F06 | CP-RF05: solicitud válida e inválida, consulta y cancelación pendiente propia | Pendiente / — |
-| RF-06 | Administrador aprueba/rechaza y registra decisión, fecha y usuario responsable. | Alta | HU-05 | F07 | CP-RF06: decisión y permisos, reserva exclusiva, cancelación administrativa y liberación de reserva | Pendiente / — |
+| RF-05 | Solicitante registrado solicita equipo, motivo académico y fecha prevista de devolución. | Alta | HU-04 | F06 | CP-RF05: alta solo para equipo disponible, rechazo desde datos desactualizados, consulta y cancelación pendiente propia | Pendiente / — |
+| RF-06 | Administrador aprueba/rechaza y registra decisión, fecha y usuario responsable. | Alta | HU-05 | F07 | CP-RF06: reserva exclusiva, rechazo si equipo prestado, cancelación administrativa y liberación | Pendiente / — |
 | RF-07 | Administrador entrega con folio, solicitante, equipo, fecha de entrega y límite; estado pasa a prestado. | Alta | HU-06 | F08 | CP-RF07: entrega contra la reserva, folio y cambio atómico a préstamo activo | Pendiente / — |
 | RF-08 | Administrador registra devolución y condición física, cierra préstamo y actualiza a disponible o mantenimiento. | Alta | HU-07 | F09 | CP-RF08: retorno normal/dañado/doble | Pendiente / — |
 | RF-09 | Técnico registra incidencias e intervenciones, inicio, descripción, resultado y estado final. | Media | HU-08 | F10A | CP-RF09: intervención/historial | Pendiente / — |
@@ -17,12 +17,12 @@ Línea base del Avance 1 pp. 6–10 y Avance 2 p. 4, resumida sin alterar los ID
 
 Historias originales (resumen): HU-01 alta para inventario confiable; HU-02 consulta para elegir equipo; HU-03 registro y perfiles para controlar acceso; HU-04 solicitud para tramitar préstamo; HU-05 decidir para controlar autorizaciones; HU-06 entrega para identificar responsable; HU-07 devolución para restablecer disponibilidad o derivar a mantenimiento; HU-08 intervención para conocer condición operativa. F01 redactará historias completas y asignará IDs nuevos sin renumerar los anteriores.
 
-La [consolidación de F01](fases/F01-requisitos.md) contiene las historias y criterios para revisión. HU-09 y HU-10 cubren las dos omisiones del backlog. HU-11 documenta la ampliación de RN-02; los límites específicos quedan pendientes en D-06.
+La [consolidación de F01](fases/F01-requisitos.md) contiene las historias y criterios para revisión. HU-09 y HU-10 cubren las dos omisiones del backlog. HU-11 documenta la ampliación única de RN-02. D-06 registra los límites confirmados y las reglas de vencimiento pendientes.
 
 | ID | Regla de negocio | Fase | Comprobación candidata | Estado |
 |---|---|---|---|---|
 | RN-01 | Máximo un préstamo activo por equipo simultáneamente. | F08/F09 | CP-RN01: operaciones concurrentes sobre el mismo archivo persistente SQLite real con conexiones independientes (D-16), verificar que solo hay un activo; rollback y estado coherente | Pendiente |
-| RN-02 | Máximo inicial de siete días naturales; ampliación autorizada por administrador. | F06/F08 | CP-RN02 (HU-11): entrega real como día 1 en zona del laboratorio, borde de siete fechas, ampliación solo por administrador y registro conservado | Pendiente |
+| RN-02 | Máximo inicial de siete días naturales; ampliación autorizada por administrador. | F06/F08 | CP-RN02 (HU-11): entrega como día 1 en zona del laboratorio, registro con desplazamiento UTC, ampliación única de 1 a 7 días por administrador, rechazo de segunda ampliación y conservación del historial | Pendiente |
 | RN-03 | Equipo en mantenimiento o dado de baja no puede autorizarse para préstamo. | F07/F08/F10A | CP-RN03: rechazo al autorizar y revalidación al entregar; estados coherentes | Pendiente |
 
 Estados de equipo documentados: disponible, prestado, en mantenimiento, dado de baja. Estados de solicitud/préstamo y transiciones exactas quedan por acordar en F01/F02. Las políticas son académicas; no afirmar que fueron validadas por una institución.

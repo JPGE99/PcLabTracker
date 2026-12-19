@@ -4,7 +4,7 @@
 
 - El equipo confirmó manualmente SQLite 3.54.0 en memoria y la presencia de `backup`. Codex reprodujo el resultado. La [decisión D-16](DECISIONES.md#d-16) sustituye MySQL por SQLite mediante `node:sqlite` y resuelve el bloqueo de disponibilidad del motor anterior.
 - Quedan pendientes diseño transaccional, versiones, migraciones y pruebas de persistencia, concurrencia, rendimiento y recuperación. Ningún RF, RN o RNF se acredita con la consulta en memoria.
-- F01 autorizada en el chat. El equipo confirmó el alta inicial, la reserva exclusiva, el cómputo del plazo y los permisos de ampliación, cancelación, baja y reactivación. Los acuerdos parciales y las decisiones restantes se detallan en el [informe de F01](fases/F01-requisitos.md).
+- F01 autorizada en el chat. El equipo confirmó permisos del catálogo, solicitudes solo para equipos disponibles, reserva exclusiva, zona local y una ampliación de 1 a 7 días. También ratificó el alcance de mantenimiento y reportes y las metas de calidad. Las reglas aún abiertas y la sugerencia de disponibilidad estimada se detallan en el [informe de F01](fases/F01-requisitos.md).
 
 | Fase | Estado | Informe/evidencia | Aprobación / commit revisado |
 |---|---|---|---|
