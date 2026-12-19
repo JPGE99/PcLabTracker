@@ -1,16 +1,16 @@
 # Estado y punto de reanudación
 
-**2026-12-18 · F00 aprobada, F01 en revisión.** Repositorio `JPGE99/PcLabTracker` en `main`. La auditoría se ejecutó sobre `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. El equipo confirmó en el chat la aprobación de F00 sobre el commit documental publicado `92b8492f2ad78bcac07361bd76a807592ab2f023`. Se registra al equipo como responsable de la aprobación comunicada. [Evidencia y alcance de la revisión](fases/F00-auditoria.md#aprobación-de-f00).
+**F00 y F01 aprobadas. F02 en revisión.** Repositorio `JPGE99/PcLabTracker` en `main`. La auditoría se ejecutó sobre `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. El equipo confirmó en el chat la aprobación de F00 sobre el commit documental publicado `92b8492f2ad78bcac07361bd76a807592ab2f023`. Se registra al equipo como responsable de la aprobación comunicada. [Evidencia y alcance de la revisión](fases/F00-auditoria.md#aprobación-de-f00).
 
 - El equipo confirmó manualmente SQLite 3.54.0 en memoria y la presencia de `backup`. Codex reprodujo el resultado. La [decisión D-16](DECISIONES.md#d-16) sustituye MySQL por SQLite mediante `node:sqlite` y resuelve el bloqueo de disponibilidad del motor anterior.
-- Quedan pendientes diseño transaccional, versiones, migraciones y pruebas de persistencia, concurrencia, rendimiento y recuperación. Ningún RF, RN o RNF se acredita con la consulta en memoria.
-- F01 consolidó los requisitos e incorporó los acuerdos de disponibilidad estimada, solicitud abierta única por equipo, cancelación por mantenimiento y ampliación desde el vencimiento original. Falta la revisión humana del informe y del commit documental que se publique. F02 queda pendiente. [Informe de F01](fases/F01-requisitos.md).
+- El equipo aprobó F01 en el chat sobre el commit documental publicado `d2f6020db73bae9ee5903643f0e3453ff7dd669a`. Incluye disponibilidad estimada, solicitud abierta única por equipo, cancelación por mantenimiento y ampliación desde el vencimiento original. [Aprobación de F01](fases/F01-requisitos.md#aprobación-de-f01).
+- F02 fue autorizada en el chat. El [informe de diseño](fases/F02-diseno.md) enlaza arquitectura, interfaz, modelo relacional y contrato HTTP. Quedan pendientes la aprobación humana de las propuestas y las comprobaciones sobre una aplicación real, incluidos persistencia, concurrencia y recuperación. F03 queda pendiente.
 
 | Fase | Estado | Informe/evidencia | Aprobación / commit revisado |
 |---|---|---|---|
 | F00 | Aprobada | [Auditoría](fases/F00-auditoria.md) | Equipo, 2026-12-18, `92b8492` |
-| F01 | En revisión | [Requisitos](fases/F01-requisitos.md) | Pendiente de aprobación humana |
-| F02 | Pendiente | — | — |
+| F01 | Aprobada | [Requisitos](fases/F01-requisitos.md) | Equipo, 2026-12-18, `d2f6020` |
+| F02 | En revisión | [Diseño](fases/F02-diseno.md) | Pendiente de aprobación humana |
 | F03 | Pendiente | — | — |
 | F04 | Pendiente | — | — |
 | F05 | Pendiente | — | — |

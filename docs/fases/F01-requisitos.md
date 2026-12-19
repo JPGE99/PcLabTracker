@@ -92,4 +92,6 @@ Para revisar los criterios de negocio antes de implementarlos, recorrer estos ca
 
 La revisión anterior verificó once historias sobre `92b8492`. En esta revisión, la rama `main` partió limpia en `cd2f536a054682af2d8a3e2091d30708e45cdb59`. Se verificaron doce historias, 36 enlaces relativos y la conservación de los identificadores y textos originales de 18 requisitos y reglas. `git diff --check HEAD` devolvió 0. El índice de Git quedó intacto y los cambios de cinco documentos permanecen sin commit.
 
-F01 queda en revisión humana. Los casos y mediciones son candidatos sin ejecución. La aprobación requiere identificar el commit documental definitivo y confirmar la conformidad del equipo. F02 queda pendiente.
+## Aprobación de F01
+
+El 2026-12-18 el equipo confirmó en el chat la aprobación de los cambios de F01 sobre el [commit documental `d2f6020db73bae9ee5903643f0e3453ff7dd669a`](https://github.com/JPGE99/PcLabTracker/commit/d2f6020db73bae9ee5903643f0e3453ff7dd669a). GitHub confirmó que el commit coincide con `main`. El rango desde `92b8492` contiene seis archivos documentales y `git diff --check 92b8492 HEAD` devolvió 0. La aprobación cubre la consolidación de requisitos y la convención de vencimiento al final del día local. Los casos y las mediciones siguen siendo candidatos sin ejecución. F02 queda pendiente de autorización.

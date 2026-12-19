@@ -17,7 +17,9 @@ Línea base del Avance 1 pp. 6–10 y Avance 2 p. 4, resumida sin alterar los ID
 
 Historias originales (resumen): HU-01 alta para inventario confiable; HU-02 consulta para elegir equipo; HU-03 registro y perfiles para controlar acceso; HU-04 solicitud para tramitar préstamo; HU-05 decidir para controlar autorizaciones; HU-06 entrega para identificar responsable; HU-07 devolución para restablecer disponibilidad o derivar a mantenimiento; HU-08 intervención para conocer condición operativa. F01 redactará historias completas y asignará IDs nuevos sin renumerar los anteriores.
 
-La [consolidación de F01](fases/F01-requisitos.md) contiene las historias y criterios para revisión. HU-09 y HU-10 cubren las dos omisiones del backlog. HU-11 documenta la ampliación única de RN-02 desde el límite original. HU-12 añade la consulta de disponibilidad estimada a RF-03. Se planifica integrarla al contar con fechas límite en F08 y verificar su actualización al devolver en F09.
+La [consolidación de F01](fases/F01-requisitos.md) contiene las historias y criterios que el equipo aprobó sobre `d2f6020`. Los requisitos y las pruebas conservan sus estados técnicos. HU-09 y HU-10 cubren las dos omisiones del backlog. HU-11 documenta la ampliación única de RN-02 desde el límite original. HU-12 añade la consulta de disponibilidad estimada a RF-03. Se planifica integrarla al contar con fechas límite en F08 y verificar su actualización al devolver en F09.
+
+El [diseño de F02](fases/F02-diseno.md) relaciona C-01 con acceso y usuarios, C-02 con inventario, C-03 con solicitudes y préstamos, C-04 con mantenimiento y C-05 con reportes. El [contrato HTTP](diseno/api.md) detalla las operaciones por fase. El [modelo de datos](diseno/datos.md) especifica los controles de RN-01 a RN-03 y los casos de concurrencia. La comprobación en memoria de algunos mecanismos de SQLite es evidencia de diseño. Los casos de aplicación y las mediciones siguen sin ejecutar.
 
 | ID | Regla de negocio | Fase | Comprobación candidata | Estado |
 |---|---|---|---|---|

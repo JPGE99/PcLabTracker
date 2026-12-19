@@ -5,17 +5,17 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 | ID | Asunto | Estado | Base / resolución pendiente |
 |---|---|---|---|
 | D-01 | Arquitectura y stack | Línea base académica | Avance 3: monolito modular, capas, Angular, Node.js/Express, MySQL (sustituido por SQLite con `node:sqlite` según D-16), red local, web adaptable. Verificar integración en F02/F03. |
-| D-02 | Lenguajes | Por aprobar | TypeScript en Angular y JavaScript en backend; precisar discrepancia del Avance 3, sin migraciones no autorizadas. |
-| D-03 | Versiones y entorno | Pendiente F00/F02 | Versiones compatibles, sistema operativo, gestor de dependencias, conexiones y migraciones SQLite (D-16) y modo de arranque reproducible; evaluar si herramientas adicionales aportan valor. |
+| D-02 | Lenguajes | Propuesta F02 | TypeScript en Angular y JavaScript con módulos ES en Express. |
+| D-03 | Versiones y entorno | Propuesta F02 | Node.js 26 LTS, npm 11, Angular/CLI 22, TypeScript 6.0 y Express 5. Confirmar versiones de parche, archivo de bloqueo y ejecución reproducible en F03. |
 | D-04 | Permisos | Acordada en F01 | Provisión inicial a cargo del responsable del entorno. Altas posteriores a cargo del administrador. Administración y soporte consultan inventario completo. El catálogo del solicitante omite ID de inventario, serie y equipos dados de baja. |
 | D-05 | Solicitudes simultáneas, reservas y consulta de disponibilidad | Acordada en F01 | Cada equipo admite una sola solicitud abierta, pendiente o aprobada, incluso entre distintos solicitantes. La aprobación crea una reserva exclusiva hasta entrega o cancelación. Si no se puede solicitar ningún equipo, se ofrece la devolución prevista más próxima como estimación. |
 | D-06 | Fechas y ampliaciones | Acordada en F01 | La fecha solicitada sirve de referencia y la entrega real cuenta como día 1 en la zona del laboratorio. Los registros conservan el desplazamiento UTC. El administrador puede autorizar una sola ampliación de 1 a 7 días naturales en un préstamo activo. Los días se suman al límite original, incluso si ese plazo ya venció. |
 | D-07 | Transiciones de equipos | Acordada en F01 | El solicitante cancela sus pendientes. El administrador cancela pendientes o aprobadas antes de entregar y puede dar de baja o reactivar equipos sin préstamo activo. Para enviar un equipo a mantenimiento, el administrador cancela sus solicitudes pendientes o aprobadas y libera la reserva. El técnico registra la intervención y puede devolver el equipo a disponible al terminarla satisfactoriamente. Si hay un préstamo activo, el ingreso a mantenimiento se tramita al registrar la devolución. |
-| D-08 | Consistencia | Línea base + diseño pendiente F02 | El bloqueo por fila previsto para MySQL queda sustituido por D-16. Diseñar transacciones SQLite, validaciones atómicas y restricciones en todas las operaciones relacionadas; no depender de notificaciones UI. |
-| D-09 | Sesiones y seguridad | Línea base + diseño pendiente F02 | Sesiones/bcrypt/HTTPS; acordar almacenamiento, cookies, CSRF según arquitectura, expiración, manejo de errores, datos mínimos y configuración de pruebas. |
-| D-10 | API, esquema y UI | Pendiente F02 | Contratos, errores, claves, auditoría, esquema y migraciones SQLite (D-16) y diagramas; evitar inventar campos o dependencias. |
+| D-08 | Consistencia | Propuesta F02 | SQLite con WAL local, transacciones breves, claves foráneas, índices únicos parciales para solicitudes abiertas y préstamos activos. Cálculo de disponibilidad desde condición, solicitudes y préstamos. |
+| D-09 | Sesiones y seguridad | Propuesta F02 | Sesiones de servidor en SQLite separado, bcrypt, HTTPS de mismo origen, protección CSRF y expiración por inactividad y duración absoluta. Valores propuestos de 30 min y 8 h. |
+| D-10 | API, esquema y UI | Propuesta F02 | Modelo relacional, movimientos de solicitud, contratos bajo `/api/v1` e interfaz por perfil. Validar semántica de reportes, contratos y fechas durante la revisión. |
 | D-11 | Alcance RF-09/10 | Acordada en F01 | Mantener RF-09 y RF-10 con prioridad media en F10A y F10B, después del núcleo RF-01…08. |
-| D-12 | Herramientas y CI | Pendiente F02/F03 | Seleccionar suite mínima y reproducible; CI desde F03, entrega con revisión humana; no exigir producción. |
+| D-12 | Herramientas y CI | Propuesta F02 | Node `node:test`, ejecutor de Angular CLI y GitHub Actions con instalación reproducible, prueba de humo y cobertura incremental. Configuración pendiente de F03. |
 | D-13 | Protocolo de calidad | Metas confirmadas en F01 | Conservar las metas de la matriz. F11 detalla protocolo, ventanas y muestras antes de acreditar resultados. |
 | D-14 | Observer | Propuesta no aprobada | Puede actualizar UI si existe necesidad; no es mecanismo de consistencia ni obligación de usar un patrón. |
 | D-15 | Convención de documentación | Propuesta operativa inicial | AGENTS en raíz, plan, estado, trazabilidad, decisiones e informes en docs; no duplicar fuentes. Adoptar si el equipo lo acepta, preservar convenciones existentes. |
@@ -38,6 +38,10 @@ Las siguientes entradas diferencian el diseño académico de las decisiones de i
 ## Decisiones en revisión durante F01
 
 El equipo confirmó estas reglas y alcances mediante sus respuestas del 2026-12-18 en el chat de trabajo. Véanse [los acuerdos y la verificación propuesta](fases/F01-requisitos.md#acuerdos-confirmados) y [los puntos para la revisión](fases/F01-requisitos.md#puntos-para-la-revisión). La representación del desplazamiento UTC y de la zona del laboratorio corresponde a F02.
+
+## Propuestas de diseño F02
+
+El [informe de diseño](fases/F02-diseno.md) registra alternativas, límites de verificación y consecuencias de D-02, D-03, D-08 a D-10 y D-12. El [modelo relacional](diseno/datos.md) describe restricciones y transacciones. El [contrato HTTP](diseno/api.md) especifica roles, datos y errores. Las propuestas quedan para revisión humana.
 
 ## Plantilla de nueva decisión
 - ID, fecha, estado (propuesta/aprobada/rechazada/sustituida).
