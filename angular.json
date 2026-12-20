@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "pclabtracker": {
+      "projectType": "application",
+      "root": "web",
+      "sourceRoot": "web/src",
+      "prefix": "plt",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/pclabtracker",
+            "index": "web/src/index.html",
+            "browser": "web/src/main.ts",
+            "tsConfig": "web/tsconfig.app.json",
+            "styles": ["web/src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "pclabtracker:build:development",
+            "host": "127.0.0.1",
+            "proxyConfig": "web/proxy.conf.json"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<main>
+  <h1>PcLabTracker</h1>
+  <section aria-labelledby="service-heading">
+    <h2 id="service-heading">Estado del servicio</h2>
+    <div role="status">
+      @let state = connection();
+      @switch (state.kind) {
+        @case ('loading') {
+          <p>Comprobando la conexión…</p>
+        }
+        @case ('ready') {
+          <p>El servidor y la base SQLite están disponibles.</p>
+          <p>Versión del esquema: {{ state.schemaVersion }}</p>
+        }
+        @case ('unavailable') {
+          <p>No se pudo comprobar el servicio. Verifica que el servidor esté iniciado.</p>
+        }
+      }
+    </div>
+    <button type="button" (click)="checkConnection()" [disabled]="connection().kind === 'loading'">
+      Comprobar de nuevo
+    </button>
+  </section>
+</main>
