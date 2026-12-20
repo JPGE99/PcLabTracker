@@ -21,6 +21,8 @@ La [consolidación de F01](fases/F01-requisitos.md) contiene las historias y cri
 
 El [diseño de F02](fases/F02-diseno.md) relaciona C-01 con acceso y usuarios, C-02 con inventario, C-03 con solicitudes y préstamos, C-04 con mantenimiento y C-05 con reportes. El [contrato HTTP](diseno/api.md) detalla las operaciones por fase. El [modelo de datos](diseno/datos.md) especifica los controles de RN-01 a RN-03 y los casos de concurrencia. La comprobación en memoria de algunos mecanismos de SQLite es evidencia de diseño. Los casos de aplicación y las mediciones siguen sin ejecutar.
 
+La [inicialización F03](fases/F03-inicializacion.md) aporta conexión SQLite, migración base, reapertura persistente, compilación y prueba de humo de la infraestructura. Estas comprobaciones no cambian los estados de RF, RN o RNF.
+
 | ID | Regla de negocio | Fase | Comprobación candidata | Estado |
 |---|---|---|---|---|
 | RN-01 | Máximo un préstamo activo por equipo simultáneamente. | F08/F09 | CP-RN01: operaciones concurrentes sobre el mismo archivo persistente SQLite real con conexiones independientes (D-16), verificar que solo hay un activo; rollback y estado coherente | Pendiente |

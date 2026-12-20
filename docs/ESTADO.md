@@ -1,17 +1,18 @@
 # Estado y punto de reanudación
 
-**F00 y F01 aprobadas. F02 en revisión.** Repositorio `JPGE99/PcLabTracker` en `main`. La auditoría se ejecutó sobre `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. El equipo confirmó en el chat la aprobación de F00 sobre el commit documental publicado `92b8492f2ad78bcac07361bd76a807592ab2f023`. Se registra al equipo como responsable de la aprobación comunicada. [Evidencia y alcance de la revisión](fases/F00-auditoria.md#aprobación-de-f00).
+**F00, F01 y F02 aprobadas. F03 en revisión.** Repositorio `JPGE99/PcLabTracker` en `main`. La auditoría se ejecutó sobre `2c7616f80cfd7887ef3174c5fd4444f69fa67150`. El equipo confirmó en el chat la aprobación de F00 sobre el commit documental publicado `92b8492f2ad78bcac07361bd76a807592ab2f023`. Se registra al equipo como responsable de la aprobación comunicada. [Evidencia y alcance de la revisión](fases/F00-auditoria.md#aprobación-de-f00).
 
 - El equipo confirmó manualmente SQLite 3.54.0 en memoria y la presencia de `backup`. Codex reprodujo el resultado. La [decisión D-16](DECISIONES.md#d-16) sustituye MySQL por SQLite mediante `node:sqlite` y resuelve el bloqueo de disponibilidad del motor anterior.
 - El equipo aprobó F01 en el chat sobre el commit documental publicado `d2f6020db73bae9ee5903643f0e3453ff7dd669a`. Incluye disponibilidad estimada, solicitud abierta única por equipo, cancelación por mantenimiento y ampliación desde el vencimiento original. [Aprobación de F01](fases/F01-requisitos.md#aprobación-de-f01).
-- F02 fue autorizada en el chat. El [informe de diseño](fases/F02-diseno.md) enlaza arquitectura, interfaz, modelo relacional y contrato HTTP. Quedan pendientes la aprobación humana de las propuestas y las comprobaciones sobre una aplicación real, incluidos persistencia, concurrencia y recuperación. F03 queda pendiente.
+- El equipo aprobó F02 en el chat sobre el commit publicado `8ee5f59224c4d8d34866466d94fb034f31bd6790` y autorizó F03. [Cierre de F02](fases/F02-diseno.md#aprobación-de-f02).
+- F03 inicializó Angular, Express y SQLite. Instalación limpia, compilación, siete pruebas y humo HTTP satisfactorios en Windows. El workflow de CI está configurado y su ejecución alojada sigue pendiente. [Informe de F03](fases/F03-inicializacion.md).
 
 | Fase | Estado | Informe/evidencia | Aprobación / commit revisado |
 |---|---|---|---|
 | F00 | Aprobada | [Auditoría](fases/F00-auditoria.md) | Equipo, 2026-12-18, `92b8492` |
 | F01 | Aprobada | [Requisitos](fases/F01-requisitos.md) | Equipo, 2026-12-18, `d2f6020` |
-| F02 | En revisión | [Diseño](fases/F02-diseno.md) | Pendiente de aprobación humana |
-| F03 | Pendiente | — | — |
+| F02 | Aprobada | [Diseño](fases/F02-diseno.md) | Equipo, 2026-12-18, `8ee5f59` |
+| F03 | En revisión | [Inicialización](fases/F03-inicializacion.md) | Pendiente de CI alojada y aprobación humana |
 | F04 | Pendiente | — | — |
 | F05 | Pendiente | — | — |
 | F06 | Pendiente | — | — |

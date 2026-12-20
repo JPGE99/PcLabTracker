@@ -4,12 +4,16 @@ Contrato para revisión. Aplica la [matriz aprobada en F01](../fases/F01-requisi
 
 ## Reglas comunes
 
-- Sesión de servidor mediante cookie. Salvo el inicio de sesión, todas las rutas requieren sesión vigente y validación de rol y propiedad en servidor. La mutación toma el actor de la sesión. Las mutaciones autenticadas llevan `X-CSRF-Token` y se valida el origen del inicio de sesión. El solicitante nunca elige el dueño de la solicitud ni recibe datos de otros prestatarios.
+- Sesión de servidor mediante cookie. Las rutas de negocio requieren sesión vigente y validación de rol y propiedad en servidor. El inicio de sesión y el diagnóstico técnico local son rutas de infraestructura sin sesión. La mutación toma el actor de la sesión. Las mutaciones autenticadas llevan `X-CSRF-Token` y se valida el origen del inicio de sesión. El solicitante nunca elige el dueño de la solicitud ni recibe datos de otros prestatarios.
 - Fechas de calendario `AAAA-MM-DD`. Los instantes de negocio se envían en formato RFC 3339 con desplazamiento explícito. `zonaLaboratorio` informa la zona IANA usada para el calendario. Los instantes de creación, decisión, entrega, devolución y autorización los registra el servidor.
 - Los identificadores en rutas se denominan `equipoRef`, `solicitudId` y `prestamoId`. Para el solicitante, `equipoRef` es la referencia opaca del contrato y se usa para seleccionar un registro. El catálogo y la UI del solicitante omiten el ID de inventario, el número de serie y las bajas. La API de inventario filtra también el ID por rol. Una referencia opaca no concede acceso.
 - Listas paginadas con `pagina` desde 1 y `tamano` de 1 a 100, con 20 por defecto. Respuesta `{items, pagina, tamano, total}`. Orden estable por ID dentro de cada orden de negocio. El servidor construye consultas con parámetros y valida filtros y orden permitidos.
 - Mutaciones validan el cuerpo y rechazan campos desconocidos. Se separan edición de datos descriptivos y transiciones de negocio. Los errores llevan `{error:{codigo,mensaje,campos?}}`. Evitar detalles de SQLite, stack traces y datos de otros usuarios. Los cuerpos con datos personales y las respuestas autenticadas se sirven sin caché compartida.
 - Una creación satisfactoria usa `201` con la representación autorizada. Lecturas y acciones de dominio usan `200` salvo cuando se indica otro código. Una operación en conflicto conserva el estado previo y la UI ofrece recargar. La deshabilitación temporal del botón evita envíos accidentales desde una pantalla. La integridad se protege en servidor y base.
+
+## Diagnóstico de F03
+
+`GET /health` bajo `/api/v1` permite comprobar arranque y conexión local. Devuelve `200` con `{ status: 'ok', database: 'ready', schemaVersion }` al leer una versión aplicada de SQLite. Si no puede comprobarla, responde `503` con `{ status: 'unavailable', database: 'unavailable' }`. No escribe datos y evita exponer rutas o detalles internos.
 
 ## C-01 Acceso y usuarios
 

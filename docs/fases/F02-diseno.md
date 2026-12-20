@@ -113,3 +113,7 @@ La documentación de Node.js clasifica `node:sqlite` como candidato a versión e
 La escritura única de SQLite y las llamadas síncronas pueden aumentar la latencia. Se requieren pruebas con conexiones independientes y una medición de RNF-02 antes de justificar cambios de arquitectura. RNF-03, RNF-04 y RNF-05 siguen pendientes de evidencias según sus protocolos. Los originales académicos externos no están en el checkout. La revisión se hizo sobre su síntesis y el cierre aprobado de F01.
 
 F02 queda en revisión. Las decisiones de diseño están propuestas y pendientes de aprobación humana, con énfasis en persistencia de sesiones, expiraciones, contrato y versiones candidatas. No se han creado migraciones ejecutables, código de aplicación, CI ni prototipos. F03 queda pendiente.
+
+## Aprobación de F02
+
+El equipo aprobó F02 el 2026-12-18 en el chat sobre el [commit `8ee5f59224c4d8d34866466d94fb034f31bd6790`](https://github.com/JPGE99/PcLabTracker/commit/8ee5f59224c4d8d34866466d94fb034f31bd6790), previamente verificado contra `main` en GitHub, y autorizó F03. Quedan aprobados el diseño y sus decisiones de referencia. La validación de cada mecanismo en la aplicación corresponde a su fase de implementación.
